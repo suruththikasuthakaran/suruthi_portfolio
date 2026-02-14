@@ -8,40 +8,40 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 220 25% 10%;
+    --background: 220 20% 15%;
     --foreground: 210 40% 98%;
 
-    --card: 220 20% 14%;
+    --card: 220 18% 20%;
     --card-foreground: 210 40% 98%;
 
-    --popover: 220 20% 14%;
+    --popover: 220 18% 20%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 186 100% 50%;
-    --primary-foreground: 220 25% 10%;
+    --primary: 189 100% 56%;
+    --primary-foreground: 220 20% 15%;
 
-    --secondary: 270 60% 60%;
+    --secondary: 270 70% 65%;
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 220 15% 20%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 220 15% 25%;
+    --muted-foreground: 215 20% 70%;
 
-    --accent: 186 100% 50%;
-    --accent-foreground: 220 25% 10%;
+    --accent: 189 100% 56%;
+    --accent-foreground: 220 20% 15%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 220 15% 20%;
-    --input: 220 15% 20%;
-    --ring: 186 100% 50%;
+    --border: 220 15% 25%;
+    --input: 220 15% 25%;
+    --ring: 189 100% 56%;
 
     --radius: 0.75rem;
-    
-    --gradient-primary: linear-gradient(135deg, hsl(186 100% 50%), hsl(270 60% 60%));
-    --gradient-secondary: linear-gradient(180deg, hsl(220 25% 10%), hsl(220 20% 14%));
-    --glow-cyan: 0 0 30px hsl(186 100% 50% / 0.3);
-    --glow-purple: 0 0 30px hsl(270 60% 60% / 0.3);
+
+    --gradient-primary: linear-gradient(135deg, hsl(189 100% 56%), hsl(270 70% 65%));
+    --gradient-secondary: linear-gradient(180deg, hsl(220 20% 15%), hsl(220 18% 20%));
+    --glow-cyan: 0 0 35px hsl(189 100% 56% / 0.4), 0 0 15px hsl(189 100% 56% / 0.2);
+    --glow-purple: 0 0 35px hsl(270 70% 65% / 0.4), 0 0 15px hsl(270 70% 65% / 0.2);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     --sidebar-background: 0 0% 98%;
@@ -62,7 +62,7 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 220 25% 10%;
+    --background: 220 20% 15%;
     --foreground: 210 40% 98%;
   }
 }
@@ -75,8 +75,46 @@ All colors MUST be HSL.
   body {
     @apply bg-background text-foreground;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    position: relative;
   }
-  
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, hsl(189 100% 56% / 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, hsl(270 70% 65% / 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '{ } < /> ; ( ) [ ] = > :: . , async function const let var class import export';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 200px;
+    font-family: 'Courier New', monospace;
+    color: hsl(189 100% 56% / 0.02);
+    white-space: pre-wrap;
+    text-align: center;
+    line-height: 1.5;
+    pointer-events: none;
+    z-index: 0;
+    max-width: 90vw;
+    overflow: hidden;
+  }
+
+  body>* {
+    position: relative;
+    z-index: 1;
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -89,16 +127,30 @@ All colors MUST be HSL.
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-  
+
   .glow-cyan {
     box-shadow: var(--glow-cyan);
   }
-  
+
   .glow-purple {
     box-shadow: var(--glow-purple);
   }
-  
+
   .transition-smooth {
     transition: var(--transition-smooth);
+  }
+
+  @keyframes wave-flow {
+    0% {
+      background-position: 200% 0;
+    }
+
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  .animate-wave-flow {
+    animation: wave-flow 2s linear infinite;
   }
 }

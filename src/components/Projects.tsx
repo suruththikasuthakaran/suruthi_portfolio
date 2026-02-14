@@ -1,6 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Code2, Database, Globe, Smartphone, Coffee, ShoppingBag } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Code2, Database, Globe, Smartphone, Coffee, ShoppingBag, Github, ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
 
 const projects = [
@@ -9,7 +10,11 @@ const projects = [
     year: "2025",
     description: "Full-stack web application for managing companies and departments with secure JWT authentication and role-based access control. Features dynamic dashboard with real-time data views, complete CRUD operations with one-to-many relationships, and clean MVC architecture. All REST APIs tested with Postman for reliability.",
     technologies: ["React", "TypeScript", "Vite", "Java", "Spring Boot", "Spring Security", "JWT", "MySQL", "REST API", "MVC", "Postman"],
-    icon: Database
+    icon: Database,
+    links: [
+      { label: "Frontend", url: "https://github.com/suruththikasuthakaran/Security_Practice.git" },
+      { label: "Backend", url: "https://github.com/suruththikasuthakaran/Security_Practice_Backend.git" }
+    ]
   },
   {
     title: "Gadget Management System",
@@ -58,7 +63,11 @@ const projects = [
     year: "2025",
     description: "Full-stack web application handling employee leave request handling and approval workflows. Built backend using Spring Boot and frontend with React.js and TypeScript. Integrated RESTful APIs with Axios-based communication for interaction.",
     technologies: ["Spring Boot", "React.js", "TypeScript", "REST APIs", "MySQL", "Microsoft Azure"],
-    icon: Database
+    icon: Database,
+    links: [
+      { label: "Frontend", url: "https://github.com/SGIC-BATCH-15/LMS-Front-End.git" },
+      { label: "Backend", url: "https://github.com/SGIC-BATCH-15/LMS-Back-End.git" }
+    ]
   }
 ];
 
@@ -130,11 +139,54 @@ const Projects = () => {
                         </Badge>
                       ))}
                     </div>
+                    {project.links && (
+                      <div className="flex flex-wrap gap-2 pt-2">
+                        {project.links.map((link, linkIndex) => (
+                          <Button
+                            key={linkIndex}
+                            asChild
+                            size="sm"
+                            variant="outline"
+                            className="text-xs"
+                          >
+                            <a href={link.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1">
+                              <Github className="w-3 h-3" />
+                              {link.label}
+                            </a>
+                          </Button>
+                        ))}
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
               </motion.div>
             );
           })}
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="flex justify-center mt-12"
+        >
+          <Button
+            asChild
+            size="lg"
+            className="glow-cyan transition-smooth hover:scale-105 group"
+          >
+            <a
+              href="https://github.com/suruththikasuthakaran?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2"
+            >
+              <Github className="w-5 h-5" />
+              View All Projects on GitHub
+              <ExternalLink className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </a>
+          </Button>
         </motion.div>
       </div>
     </section>
