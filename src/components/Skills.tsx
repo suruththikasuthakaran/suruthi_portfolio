@@ -2,14 +2,19 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import { Code2, Server, Monitor, Database, Wrench, Palette, BookOpen } from "lucide-react";
+import { profile } from "@/data/profile";
 import {
   SiJavascript, SiTypescript, SiCplusplus, SiSharp, SiDotnet,
-  SiPhp, SiHtml5, SiCss3, SiMysql, SiMongodb, SiSqlite,
+  SiPhp, SiHtml5, SiCss, SiMysql, SiMongodb, SiSqlite,
   SiSpring, SiReact, SiBootstrap, SiTailwindcss,
   SiGit, SiGithub, SiPostman, SiAndroidstudio,
-  SiIntellijidea, SiAdobephotoshop,
-  SiAdobeillustrator, SiAdobepremierepro, SiFigma, SiEclipseide
+  SiIntellijidea, SiFigma, SiEclipseide
 } from "react-icons/si";
+import {
+  TbBrandAdobePhotoshop,
+  TbBrandAdobeIllustrator,
+  TbBrandAdobePremiere
+} from "react-icons/tb";
 import { FaJava } from "react-icons/fa";
 import { DiNetbeans } from "react-icons/di";
 import { VscCode, VscVscode } from "react-icons/vsc";
@@ -25,7 +30,7 @@ const getSkillIcon = (skill: string) => {
     ".NET": <SiDotnet className="w-4 h-4" />,
     "PHP": <SiPhp className="w-4 h-4" />,
     "HTML5": <SiHtml5 className="w-4 h-4" />,
-    "CSS3": <SiCss3 className="w-4 h-4" />,
+    "CSS3": <SiCss className="w-4 h-4" />,
     "SQL": <Database className="w-4 h-4" />,
     "Spring Boot": <SiSpring className="w-4 h-4" />,
     "REST APIs": <Server className="w-4 h-4" />,
@@ -45,10 +50,10 @@ const getSkillIcon = (skill: string) => {
     "Apache NetBeans": <DiNetbeans className="w-4 h-4" />,
     "Visual Studio": <VscCode className="w-4 h-4" />,
     "Eclipse": <SiEclipseide className="w-4 h-4" />,
-    "Intellij IDEA": <SiIntellijidea className="w-4 h-4" />,
-    "Adobe Photoshop": <SiAdobephotoshop className="w-4 h-4" />,
-    "Illustrator": <SiAdobeillustrator className="w-4 h-4" />,
-    "Premiere Pro": <SiAdobepremierepro className="w-4 h-4" />,
+    "IntelliJ IDEA": <SiIntellijidea className="w-4 h-4" />,
+    "Adobe Photoshop": <TbBrandAdobePhotoshop className="w-4 h-4" />,
+    "Illustrator": <TbBrandAdobeIllustrator className="w-4 h-4" />,
+    "Premiere Pro": <TbBrandAdobePremiere className="w-4 h-4" />,
     "Figma": <SiFigma className="w-4 h-4" />,
     "Object-Oriented Programming (OOP)": <Code2 className="w-4 h-4" />,
     "Data Structures & Algorithms": <Code2 className="w-4 h-4" />,
@@ -79,13 +84,13 @@ const TechIcon = ({ icon, name }: { icon: JSX.Element; name: string }) => {
 const skillCategories = [
   {
     title: "Programming Languages",
-    skills: ["Java", "JavaScript", "TypeScript", "C++", "C#", ".NET", "PHP", "HTML5", "CSS3", "SQL"],
+    skills: ["Java", "JavaScript", "TypeScript", "C++", "C#", "PHP", "HTML5", "CSS3", "SQL"],
     color: "primary",
     icon: Code2
   },
   {
     title: "Backend Development",
-    skills: ["Spring Boot", "REST APIs", "ASP.NET"],
+    skills: ["Spring Boot", "REST APIs", ".NET", "ASP.NET"],
     color: "secondary",
     icon: Server
   },
@@ -103,7 +108,7 @@ const skillCategories = [
   },
   {
     title: "Tools & Technologies",
-    skills: ["Git", "GitHub", "Postman", "VS Code", "Android Studio", "Apache NetBeans", "Visual Studio", "Eclipse", "Intellij IDEA"],
+    skills: ["Git", "GitHub", "Postman", "VS Code", "Android Studio", "Apache NetBeans", "Visual Studio", "Eclipse", "IntelliJ IDEA"],
     color: "primary",
     icon: Wrench
   },
@@ -138,16 +143,47 @@ const Skills = () => {
   };
 
   return (
-    <section id="skills" className="py-20 md:py-32 bg-card/50">
+    <section id="skills" className="py-20 md:py-32 bg-card/50 overflow-x-hidden">
       <div className="container mx-auto px-4">
         <motion.h2
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-5xl font-bold text-center mb-16"
+          className="text-4xl md:text-5xl font-bold text-center mb-12"
         >
-          Technical <span className="text-gradient">Skills</span>
+          Skills &amp; <span className="text-gradient">Capabilities</span>
         </motion.h2>
+
+        {/* Multidisciplinary Domain Overview */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12"
+        >
+          {profile.capabilityDomains.map((domain) => (
+            <Card
+              key={domain.title}
+              className={
+                domain.accent === "secondary"
+                  ? "border-secondary/25 hover:border-secondary transition-smooth"
+                  : "border-primary/25 hover:border-primary transition-smooth"
+              }
+            >
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base">{domain.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-1 text-xs text-muted-foreground">
+                  {domain.items.map((item) => (
+                    <li key={item}>• {item}</li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          ))}
+        </motion.div>
 
         <motion.div
           variants={containerVariants}
@@ -161,12 +197,16 @@ const Skills = () => {
             return (
               <motion.div key={index} variants={itemVariants}>
                 <Card
-                  className="h-full border-primary/20 hover:border-primary transition-smooth"
+                  className={
+                    category.color === "secondary"
+                      ? "h-full border-secondary/20 hover:border-secondary transition-smooth"
+                      : "h-full border-primary/20 hover:border-primary transition-smooth"
+                  }
                 >
                   <CardHeader>
                     <div className="flex items-center gap-3 mb-2">
                       <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center flex-shrink-0">
-                        <Icon className="w-5 h-5 text-primary" />
+                        <Icon className={category.color === "secondary" ? "w-5 h-5 text-secondary" : "w-5 h-5 text-primary"} />
                       </div>
                       <CardTitle className="text-xl">{category.title}</CardTitle>
                     </div>
@@ -214,7 +254,7 @@ const Skills = () => {
                 <TechIcon icon={<SiSharp className="w-8 h-8" style={{ color: '#239120' }} />} name="C#" />
                 <TechIcon icon={<SiPhp className="w-8 h-8" style={{ color: '#777bb4' }} />} name="PHP" />
                 <TechIcon icon={<SiHtml5 className="w-8 h-8" style={{ color: '#e34f26' }} />} name="HTML5" />
-                <TechIcon icon={<SiCss3 className="w-8 h-8" style={{ color: '#1572b6' }} />} name="CSS3" />
+                <TechIcon icon={<SiCss className="w-8 h-8" style={{ color: '#1572b6' }} />} name="CSS3" />
 
                 {/* Frameworks & Libraries */}
                 <TechIcon icon={<SiReact className="w-8 h-8" style={{ color: '#61dafb' }} />} name="React" />
@@ -226,7 +266,7 @@ const Skills = () => {
                 {/* Databases */}
                 <TechIcon icon={<SiMysql className="w-8 h-8" style={{ color: '#4479a1' }} />} name="MySQL" />
                 <TechIcon icon={<SiMongodb className="w-8 h-8" style={{ color: '#47a248' }} />} name="MongoDB" />
-                <TechIcon icon={<SiSqlite className="w-8 h-8" style={{ color: '#003b57' }} />} name="SQLite" />
+                <TechIcon icon={<SiSqlite className="w-8 h-8" style={{ color: '#4fa3d1' }} />} name="SQLite" />
 
                 {/* Tools */}
                 <TechIcon icon={<SiGit className="w-8 h-8" style={{ color: '#f05032' }} />} name="Git" />
@@ -235,14 +275,14 @@ const Skills = () => {
                 <TechIcon icon={<VscVscode className="w-8 h-8" style={{ color: '#007acc' }} />} name="VS Code" />
                 <TechIcon icon={<SiAndroidstudio className="w-8 h-8" style={{ color: '#3ddc84' }} />} name="Android Studio" />
                 <TechIcon icon={<DiNetbeans className="w-8 h-8" style={{ color: '#1b6ac6' }} />} name="NetBeans" />
-                <TechIcon icon={<VscCode className="w-8 h-8" style={{ color: '#5c2d91' }} />} name="Visual Studio" />
-                <TechIcon icon={<SiEclipseide className="w-8 h-8" style={{ color: '#2c2255' }} />} name="Eclipse" />
-                <TechIcon icon={<SiIntellijidea className="w-8 h-8" style={{ color: '#000000' }} />} name="IntelliJ" />
+                <TechIcon icon={<VscCode className="w-8 h-8" style={{ color: '#a78bfa' }} />} name="Visual Studio" />
+                <TechIcon icon={<SiEclipseide className="w-8 h-8" style={{ color: '#9f87ff' }} />} name="Eclipse" />
+                <TechIcon icon={<SiIntellijidea className="w-8 h-8" style={{ color: '#e2e8f0' }} />} name="IntelliJ" />
 
                 {/* Design Tools */}
-                <TechIcon icon={<SiAdobephotoshop className="w-8 h-8" style={{ color: '#31a8ff' }} />} name="Photoshop" />
-                <TechIcon icon={<SiAdobeillustrator className="w-8 h-8" style={{ color: '#ff9a00' }} />} name="Illustrator" />
-                <TechIcon icon={<SiAdobepremierepro className="w-8 h-8" style={{ color: '#9999ff' }} />} name="Premiere Pro" />
+                <TechIcon icon={<TbBrandAdobePhotoshop className="w-8 h-8" style={{ color: '#31a8ff' }} />} name="Photoshop" />
+                <TechIcon icon={<TbBrandAdobeIllustrator className="w-8 h-8" style={{ color: '#ff9a00' }} />} name="Illustrator" />
+                <TechIcon icon={<TbBrandAdobePremiere className="w-8 h-8" style={{ color: '#9999ff' }} />} name="Premiere Pro" />
                 <TechIcon icon={<SiFigma className="w-8 h-8" style={{ color: '#f24e1e' }} />} name="Figma" />
               </div>
             </CardContent>

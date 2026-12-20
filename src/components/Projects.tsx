@@ -1,174 +1,237 @@
+import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Code2, Database, Globe, Smartphone, Coffee, ShoppingBag, Github, ExternalLink } from "lucide-react";
+import {
+  Code2,
+  Database,
+  Globe,
+  Smartphone,
+  Laptop,
+  ShoppingBag,
+  Github,
+  ExternalLink,
+  ShieldAlert,
+} from "lucide-react";
 import { motion } from "framer-motion";
+import { profile } from "@/data/profile";
+import {
+  projects,
+  pendingProjects,
+  projectCategories,
+  type ProjectCategory,
+  type ProjectItem,
+} from "@/data/projects";
 
-const projects = [
-  {
-    title: "Enterprise Management System",
-    year: "2025",
-    description: "Full-stack web application for managing companies and departments with secure JWT authentication and role-based access control. Features dynamic dashboard with real-time data views, complete CRUD operations with one-to-many relationships, and clean MVC architecture. All REST APIs tested with Postman for reliability.",
-    technologies: ["React", "TypeScript", "Vite", "Java", "Spring Boot", "Spring Security", "JWT", "MySQL", "REST API", "MVC", "Postman"],
-    icon: Database,
-    links: [
-      { label: "Frontend", url: "https://github.com/suruththikasuthakaran/Security_Practice.git" },
-      { label: "Backend", url: "https://github.com/suruththikasuthakaran/Security_Practice_Backend.git" }
-    ]
-  },
-  {
-    title: "Gadget Management System",
-    year: "2025",
-    description: "Developed a full-stack gadget management system with CRUD operations. Built backend using ASP.NET and frontend with React.js. Integrated REST APIs for seamless frontend-backend communication.",
-    technologies: ["ASP.NET", "React.js", "REST APIs"],
-    icon: Coffee
-  },
-  {
-    title: "WorkAlocal - Local Job Platform",
-    year: "2025",
-    description: "Developed a job portal connecting local employers and job seekers. Implemented job posting, search, application, and user management features. Designed and integrated MySQL database with Spring Boot backend.",
-    technologies: ["Spring Boot", "React.js", "MySQL", "REST APIs"],
-    icon: Globe
-  },
-  {
-    title: "FitZone Fitness Center",
-    year: "2024",
-    description: "Built a gym management system for member registration, schedules, and training programs. Implemented authentication and secure database operations. Designed responsive and user-friendly UI.",
-    technologies: ["PHP", "HTML", "CSS", "JavaScript", "MySQL"],
-    icon: Database
-  },
-  {
-    title: "LuxeVista Resort",
-    year: "2024",
-    description: "Developed an Android application for room bookings and service reservations. Implemented booking notifications and offline data storage.",
-    technologies: ["Java", "Android Studio", "SQLite"],
-    icon: Smartphone
-  },
-  {
-    title: "Upcountry Warriors",
-    year: "2024",
-    description: "Created a C++ console application for managing player and team records. Implemented validation, error handling, and file-based persistence.",
-    technologies: ["C++"],
-    icon: Code2
-  },
-  {
-    title: "The Paws Shop",
-    year: "2024",
-    description: "Developed an object-oriented Java application for inventory management. Implemented product CRUD operations and search functionality.",
-    technologies: ["Java"],
-    icon: ShoppingBag
-  },
-  {
-    title: "Leave Management System (LMS)",
-    year: "2025",
-    description: "Full-stack web application handling employee leave request handling and approval workflows. Built backend using Spring Boot and frontend with React.js and TypeScript. Integrated RESTful APIs with Axios-based communication for interaction.",
-    technologies: ["Spring Boot", "React.js", "TypeScript", "REST APIs", "MySQL", "Microsoft Azure"],
-    icon: Database,
-    links: [
-      { label: "Frontend", url: "https://github.com/SGIC-BATCH-15/LMS-Front-End.git" },
-      { label: "Backend", url: "https://github.com/SGIC-BATCH-15/LMS-Back-End.git" }
-    ]
+const getProjectIcon = (icon: ProjectItem["icon"]) => {
+  switch (icon) {
+    case "database":
+      return Database;
+    case "laptop":
+      return Laptop;
+    case "globe":
+      return Globe;
+    case "smartphone":
+      return Smartphone;
+    case "shopping":
+      return ShoppingBag;
+    default:
+      return Code2;
   }
-];
+};
 
 const Projects = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
-  };
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-  };
+  const filteredProjects =
+    activeCategory === "All"
+      ? projects
+      : projects.filter((project) => project.category === activeCategory);
+
+  const filteredPending =
+    activeCategory === "All"
+      ? pendingProjects
+      : pendingProjects.filter((project) => project.suggestedCategory === activeCategory);
 
   return (
-    <section id="projects" className="py-20 md:py-32 bg-card/50">
+    <section id="projects" className="py-20 md:py-32 bg-card/50 overflow-x-hidden">
       <div className="container mx-auto px-4">
         <motion.h2
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-5xl font-bold text-center mb-16"
+          className="text-4xl md:text-5xl font-bold text-center mb-6"
         >
           Featured <span className="text-gradient">Projects</span>
         </motion.h2>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="text-center text-muted-foreground max-w-2xl mx-auto mb-10"
         >
-          {projects.map((project, index) => {
-            const Icon = project.icon;
+          Software engineering projects across full-stack web, API, mobile, and desktop development. Confidential government and employer-owned details are excluded.
+        </motion.p>
+
+        {/* Category Filter Tabs */}
+        <div
+          className="flex flex-wrap justify-center gap-2 mb-12"
+          role="tablist"
+          aria-label="Filter projects by category"
+        >
+          {projectCategories.map((category) => {
+            const isActive = activeCategory === category;
             return (
-              <motion.div key={index} variants={itemVariants}>
-                <Card
-                  className="h-full border-primary/20 hover:border-primary transition-smooth hover:scale-105"
-                >
-                  <CardHeader>
-                    <div className="flex items-start gap-4 mb-2">
-                      <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center flex-shrink-0">
-                        <Icon className="w-6 h-6 text-primary" />
-                      </div>
-                      <div className="flex-1">
-                        <CardTitle className="text-xl mb-1">{project.title}</CardTitle>
-                        <CardDescription className="text-primary font-medium">{project.year}</CardDescription>
-                      </div>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <p className="text-muted-foreground text-sm leading-relaxed">
-                      {project.description}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {project.technologies.map((tech, techIndex) => (
-                        <Badge
-                          key={techIndex}
-                          variant="secondary"
-                          className="bg-primary/10 text-xs"
-                        >
-                          {tech}
-                        </Badge>
-                      ))}
-                    </div>
-                    {project.links && (
-                      <div className="flex flex-wrap gap-2 pt-2">
-                        {project.links.map((link, linkIndex) => (
-                          <Button
-                            key={linkIndex}
-                            asChild
-                            size="sm"
-                            variant="outline"
-                            className="text-xs"
-                          >
-                            <a href={link.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1">
-                              <Github className="w-3 h-3" />
-                              {link.label}
-                            </a>
-                          </Button>
-                        ))}
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-              </motion.div>
+              <Button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                variant={isActive ? "default" : "outline"}
+                size="sm"
+                onClick={() => setActiveCategory(category)}
+                className={
+                  isActive
+                    ? "glow-cyan"
+                    : "border-primary/20 hover:border-primary hover:bg-primary/10"
+                }
+              >
+                {category}
+              </Button>
             );
           })}
-        </motion.div>
+        </div>
+
+        {/* Verified Existing Projects */}
+        {filteredProjects.length > 0 && (
+          <div className="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredProjects.map((project) => {
+              const Icon = getProjectIcon(project.icon);
+              return (
+                <motion.div
+                  key={project.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4 }}
+                >
+                  <Card className="h-full border-primary/20 hover:border-primary transition-smooth md:hover:scale-[1.02] flex flex-col">
+                    <CardHeader>
+                      <div className="flex items-start gap-4 mb-2">
+                        <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center flex-shrink-0">
+                          <Icon className="w-6 h-6 text-primary" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <CardTitle className="text-xl mb-1">{project.title}</CardTitle>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <CardDescription className="text-primary font-medium">
+                              {project.year}
+                            </CardDescription>
+                            <Badge variant="outline" className="text-[11px] border-primary/30">
+                              {project.category}
+                            </Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="space-y-4 flex-1 flex flex-col justify-between">
+                      <div className="space-y-4">
+                        <p className="text-muted-foreground text-sm leading-relaxed">
+                          {project.description}
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          {project.technologies.map((tech) => (
+                            <Badge
+                              key={tech}
+                              variant="secondary"
+                              className="bg-primary/10 text-xs"
+                            >
+                              {tech}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                      {project.links && (
+                        <div className="flex flex-wrap gap-2 pt-2">
+                          {project.links.map((link) => (
+                            <Button
+                              key={link.url}
+                              asChild
+                              size="sm"
+                              variant="outline"
+                              className="text-xs border-primary/20 hover:border-primary"
+                            >
+                              <a
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-1"
+                              >
+                                <Github className="w-3 h-3" />
+                                {link.label}
+                              </a>
+                            </Button>
+                          ))}
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Additional Technical CV Projects (Pending Verification & Confidentiality Review) */}
+        {filteredPending.length > 0 && (
+          <div className="max-w-6xl mx-auto mt-14">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
+              <h3 className="text-2xl font-semibold">
+                Additional <span className="text-gradient">Projects</span>
+              </h3>
+              <Badge variant="secondary" className="bg-secondary/15 text-secondary border border-secondary/30 text-xs">
+                Details Pending CV &amp; Privacy Review
+              </Badge>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filteredPending.map((item) => (
+                <Card
+                  key={item.id}
+                  className="border-dashed border-primary/25 bg-card/60"
+                >
+                  <CardHeader className="pb-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <CardTitle className="text-base">{item.title}</CardTitle>
+                      {item.statusLabel === "Confidentiality Review" && (
+                        <ShieldAlert className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" aria-label="Confidentiality review pending" />
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      <Badge variant="outline" className="text-[11px] border-primary/30">
+                        {item.suggestedCategory}
+                      </Badge>
+                      <Badge variant="secondary" className="text-[11px] bg-secondary/15 text-secondary">
+                        {item.statusLabel}
+                      </Badge>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="pt-0">
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      {item.note}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        )}
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
           className="flex justify-center mt-12"
         >
           <Button
@@ -177,13 +240,13 @@ const Projects = () => {
             className="glow-cyan transition-smooth hover:scale-105 group"
           >
             <a
-              href="https://github.com/suruththikasuthakaran?tab=repositories"
+              href={profile.links.githubRepos}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2"
             >
               <Github className="w-5 h-5" />
-              View All Projects on GitHub
+              View All Public Projects on GitHub
               <ExternalLink className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </a>
           </Button>
